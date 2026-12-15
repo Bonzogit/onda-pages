@@ -1,0 +1,215 @@
+/* JIWAI theme v2 — 可调配色 + Inter Display 大气字体 */
+@font-face{font-family:'Inter Display';src:url('../fonts/InterDisplay-300.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Display';src:url('../fonts/InterDisplay-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Display';src:url('../fonts/InterDisplay-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Display';src:url('../fonts/InterDisplay-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Display';src:url('../fonts/InterDisplay-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --jw-bg:#0A0A0B; --jw-panel:#141416; --jw-surface:#1D1D20;
+  --jw-primary:#E9E9EC; --jw-btn-text:#0A0A0B; --jw-accent:#9CA3AF; --jw-red:#E11D2A;
+  --jw-text:#F4F4F5; --jw-muted:#A1A1AA; --jw-line:#2A2A2F;
+  --jw-light-bg:#F4F4F2; --jw-light-text:#141416; --jw-light-muted:#52525B;
+  /* 兼容常见 Webflow 变量名：全部指向中性色，不再把大面积底色染成蓝色 */
+  --_color---theme-color--body-background:var(--jw-bg) !important;
+  --_color---theme-color--heading:var(--jw-text) !important;
+  --_color---theme-color--body-color:var(--jw-muted) !important;
+  --_color---theme-color--primary:var(--jw-primary) !important;
+  --_color---theme-color--secondary:var(--jw-accent) !important;
+  --_color---gradient-color--gradient-color-from:var(--jw-panel) !important;
+  --_color---gradient-color--gradient-color-to:var(--jw-surface) !important;
+  --_color---base-color--box-shadow-color:rgba(0,0,0,.55) !important;
+}
+/* 底色与文字 */
+html,body{background:var(--jw-bg) !important;color:var(--jw-text) !important}
+body{font-family:'Inter Display','PingFang SC','Noto Sans SC','Microsoft YaHei',Arial,sans-serif !important;
+  font-size:19px !important;line-height:1.55 !important;letter-spacing:0 !important;-webkit-font-smoothing:antialiased}
+/* 大气字号规范（参考 stargogrowth：H1 60/500/-1.2px，正文 20） */
+h1,.h1{font-size:clamp(44px,5vw,72px) !important;font-weight:500 !important;line-height:1.12 !important;letter-spacing:-1.4px !important;color:var(--jw-text) !important}
+h2,.h2{font-size:clamp(34px,3.6vw,52px) !important;font-weight:500 !important;line-height:1.18 !important;letter-spacing:-1px !important;color:var(--jw-text) !important}
+h3,.h3{font-size:clamp(24px,2.2vw,32px) !important;font-weight:500 !important;line-height:1.28 !important;letter-spacing:-0.5px !important;color:var(--jw-text) !important}
+h4,.h4,.h5{font-size:20px !important;font-weight:600 !important;letter-spacing:-0.2px !important;color:var(--jw-text) !important}
+p,.paragraph{font-size:19px !important;line-height:1.62 !important;color:var(--jw-muted) !important}
+/* 小标签：大写 + 字距 */
+.eyebrow,.text-tag,.label,.section-label,[class*="eyebrow"],[class*="subheading"]{
+  font-size:14px !important;font-weight:600 !important;letter-spacing:1.4px !important;text-transform:uppercase !important;color:var(--jw-accent) !important}
+/* 按钮：主蓝 + 红色 hover */
+.button,.w-button,button,input[type=submit]{
+  font-family:inherit !important;font-size:17px !important;font-weight:500 !important;letter-spacing:0 !important;
+  background:var(--jw-primary) !important;color:var(--jw-btn-text) !important;border-color:var(--jw-primary) !important}
+.button:hover,.w-button:hover,button:hover,input[type=submit]:hover{
+  background:var(--jw-red) !important;border-color:var(--jw-red) !important;color:#fff !important}
+/* 面板与卡片 */
+.card,[class*="card"],[class*="panel"],[class*="box"]{background:var(--jw-panel) !important;border-color:var(--jw-line) !important}
+/* T295-P01-B08：左右箭头在源码里是透明热区，不能被通用面板规则涂成不透明色块压住卡片 */
+.section-testimonial-slider .cursor-icon-box{background:transparent !important;border-color:transparent !important}
+/* T295-P01-B05：源码的卡片背景层是半透明渐变，不能被通用面板规则盖成实色，否则文字被遮住 */
+.comparison-section .about-icon-box-background{
+  background-image:linear-gradient(#fff0,#ffffff14) !important;
+  background-color:transparent !important;
+  border-color:rgba(255,255,255,.12) !important;
+  z-index:0 !important;
+}
+.comparison-section .about-icon-box-container,
+.comparison-section .icon-box-wrap.style-2{position:relative;z-index:1}
+/* T295-P01-B05：桌面端略收字号，让「连接全球」完整落在机器人右侧的可读区内 */
+@media(min-width:992px){.comparison-section .marquee-text-1{font-size:120px !important}}
+/* 沿用源码 marquee-list 的 30s 线性循环（从左向右），两句同句重复保证无缝衔接 */
+@keyframes jw-b05-marquee-loop{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.comparison-section .marquee-wrapper > .marquee-track{
+  width:max-content;column-gap:0;gap:0;will-change:transform;
+  animation:jw-b05-marquee-loop 30s linear infinite;
+}
+/* T295-P01-B06：播放按钮按需求去掉，只保留图片；CTA 上移避免贴底被切 */
+.section-process .lightbox-link-video{display:none !important}
+.section-process .left-sticky-column{overflow:visible !important}
+.section-process .video-wrapper{margin-bottom:1.75rem !important}
+.section-process .feature-checklist{margin-bottom:1.25rem !important}
+/* 红色点缀：小圆点与强调字 */
+.text-red,em,mark{color:var(--jw-red) !important}
+::selection{background:var(--jw-accent);color:var(--jw-bg)}
+/* 主题切换器面板 */
+#jw-theme-switch{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:99999;background:rgba(12,24,48,.92);
+  border:1px solid var(--jw-line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+#jw-theme-switch .jw-swatch{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.2s}
+#jw-theme-switch .jw-swatch:hover{transform:scale(1.12)}
+#jw-theme-switch .jw-swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--jw-accent)}
+#jw-theme-switch .jw-label{font-size:11px;color:var(--jw-muted);text-align:center;letter-spacing:.5px}
+
+/* 字体强制：覆盖原模板的 Inter Tight/Manrope/Geist 等 */
+h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,
+[class*="heading"],[class*="title"],[class*="text"],
+p,span,div,a,li,button,input,textarea{font-family:'Inter Display','PingFang SC','Noto Sans SC','Microsoft YaHei',Arial,sans-serif !important}
+
+/* 黑白交替区块（v3 新增） */
+.jw-light-section{background:var(--jw-light-bg) !important;color:var(--jw-light-text) !important}
+.jw-light-section h1,.jw-light-section h2,.jw-light-section h3,.jw-light-section h4,.jw-light-section h5,
+.jw-light-section .h1,.jw-light-section .h2,.jw-light-section .h3,.jw-light-section [class*="heading"]{
+  color:var(--jw-light-text) !important}
+.jw-light-section p,.jw-light-section .paragraph,.jw-light-section li{color:var(--jw-light-muted) !important}
+.jw-light-section .eyebrow,.jw-light-section .text-tag,.jw-light-section .label,.jw-light-section .section-label{
+  color:#6B7280 !important}
+.jw-light-section .button,.jw-light-section .w-button,.jw-light-section button{
+  background:var(--jw-light-text) !important;color:var(--jw-light-bg) !important;border-color:var(--jw-light-text) !important}
+.jw-light-section .card,.jw-light-section [class*="card"],.jw-light-section [class*="panel"],.jw-light-section [class*="box"]{
+  background:#FFFFFF !important;border-color:#E4E4E7 !important}
+
+/* 大面积色块去饱和：压制模板自带的蓝色光晕背景图，保留细节 */
+
+
+/* 文字兜底：原模板用 body-background 变量当文字色（配白底），改成黑底后会变成黑字看不见 */
+body div,body span,body p,body a,body li,body h1,body h2,body h3,body h4,body h5,body h6,body button,body input,body textarea{
+  color:var(--jw-text) !important}
+body p,body [class*="para"],body [class*="desc"],body [class*="answer"],body [class*="body-text"],body [class*="paragraph"]{
+  color:var(--jw-muted) !important}
+/* 按钮内部文字：按钮是浅底，保持深色 */
+.button *,button *,input[type=submit],.jw-light-section .button *{color:var(--jw-btn-text) !important}
+/* 新 CTA 区按钮：白底实心按钮深字、透明按钮白字 */
+.jw-ax-scope .primary-button.w-variant-21f200ea-2927-6f93-7fe0-867acd69adf4 .button-text{color:#111 !important}
+.jw-ax-scope .primary-button.w-variant-ed894e25-3305-bbf3-ed58-552251f78472 .button-text{color:#fff !important}
+
+/* 文字兜底：原模板用 body-background 变量当文字色（配白底），改成黑底后会变成黑字看不见 */
+body div,body span,body p,body a,body li,body h1,body h2,body h3,body h4,body h5,body h6,body button,body input,body textarea{
+  color:var(--jw-text) !important}
+body p,body [class*="para"],body [class*="desc"],body [class*="answer"],body [class*="body-text"],body [class*="paragraph"]{
+  color:var(--jw-muted) !important}
+/* 按钮内部文字：按钮是浅底，保持深色 */
+.button *,button *,input[type=submit],.jw-light-section .button *{color:var(--jw-btn-text) !important}
+/* 新 CTA 区按钮：白底实心按钮深字、透明按钮白字 */
+.jw-ax-scope .primary-button.w-variant-21f200ea-2927-6f93-7fe0-867acd69adf4 .button-text{color:#111 !important}
+.jw-ax-scope .primary-button.w-variant-ed894e25-3305-bbf3-ed58-552251f78472 .button-text{color:#fff !important}
+
+/* 浅底标签文字修正：这几类标签用 primary 浅底，强制深色文字 */
+.hero-subtitle-tag,.pricing_badge,.pricing_badge_text,.badge{color:var(--jw-btn-text)!important}
+
+/* 浅底小标签统一深色文字（sub-title 等胶囊标签） */
+.sub-title,[class*="sub-title"]{color:var(--jw-btn-text)!important}
+
+/* SET02 视觉修正：标题均衡换行，避免末字单独成行；浅底按钮文字保持深色 */
+h1,h2,.h1,.h2{text-wrap:balance!important}
+.button-wrap,.button-wrap *{color:var(--jw-btn-text)!important}
+.w-backgroundvideo-backgroundvideoplaypausebutton{color:var(--jw-btn-text)!important}
+
+/* ============================================================
+   SET02 导航优化（全站生效，2026-12-07）
+   1) 移除「登录 注册」入口，只保留「立即咨询」
+   2) 放大中间胶囊导航文字（首页 / 服务 / 案例 / 联系）
+   不改结构、动效标记、图片与文案
+   ============================================================ */
+.header-cto .sign-in-register{display:none!important}
+.navbar .primary-menu .menu-item-link-2{
+  font-size:clamp(17px,1.3vw,20px)!important;
+  font-weight:600!important;
+  letter-spacing:.2px!important;
+  line-height:3.4375rem!important;
+}
+.navbar .primary-menu .menu-item-wrap{padding-left:1.15rem!important;padding-right:1.15rem!important}
+@media screen and (max-width:991px){
+  .navbar .primary-menu .menu-item-link-2{font-size:17px!important}
+}
+
+/* ===== SET02 内容重写：隐藏合作模式区的假折扣标签（20261207） ===== */
+.tabs-pricing-wrap .pricing-discount-tag,
+.tabs-pricing-wrap .pricing_time { display:none !important; }
+
+/* 合作模式卡：价格数字区已无内容，收起避免空白（不硬填文字） */
+.tabs-pricing-wrap .pricing_price-wrap,
+.tabs-pricing-wrap .counter-number-wrap { display:none !important; }
+
+/* ===== 首屏深蓝光：恢复源码 .glowing-flow-mouse.hero 为静态氛围光（20261207） =====
+   原因：此前为关掉鼠标拖尾把 .glowing-flow-mouse 全部 display:none，
+   连带把首屏自带的蓝色光晕一起吃掉了。这里只恢复 hero 这一个，改成深蓝色，
+   并用 transform!important 钉在首屏中上方，不让 IX 的 mouse-follow 重新变成拖尾。
+   其他 .glowing-flow-mouse 与 .jw-global-trail 仍保持关闭。 */
+.glowing-flow-mouse,
+.glowing-flow-mouse.style-2 { display: none !important; }
+.glowing-flow-mouse.hero{
+  display:block!important;
+  position:absolute!important;
+  inset:0 auto auto 50%!important;
+  transform:translateX(-50%)!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  width:clamp(360px,34vw,560px)!important;
+  height:clamp(280px,24vw,420px)!important;
+  border-radius:50%!important;
+  background-image:radial-gradient(ellipse at 50% 50%,
+    rgba(44,104,230,.94) 0%,
+    rgba(24,70,180,.62) 32%,
+    rgba(10,34,96,.26) 60%,
+    rgba(0,0,0,0) 78%)!important;
+  filter:blur(84px)!important;
+  opacity:1!important;
+}
+@media screen and (max-width:991px){
+  .glowing-flow-mouse.hero{width:clamp(300px,52vw,440px)!important;height:clamp(230px,34vw,320px)!important;filter:blur(70px)!important}
+}
+@media screen and (max-width:767px){
+  .glowing-flow-mouse.hero{width:min(300px,78vw)!important;height:250px!important;top:-10px!important;filter:blur(58px)!important;opacity:.95!important}
+}
+
+/* 全局鼠标拖尾线：body 直系、fixed 定位、精确跟手（保持关闭） */
+.jw-global-trail{
+  position:fixed!important;left:0;top:0;
+  width:min(860px,80vw)!important;height:3px!important;
+  transform:translate3d(-100px,-100px,0) translate(-50%,-50%);
+  transform-origin:center center!important;
+  z-index:60!important;pointer-events:none!important;
+  border-radius:999px!important;opacity:0!important;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.14) 8%,
+    rgba(255,255,255,.5) 24%,
+    rgba(255,255,255,.8) 42%,
+    rgba(255,255,255,.8) 58%,
+    rgba(255,255,255,.5) 76%,
+    rgba(255,255,255,.14) 92%,
+    rgba(255,255,255,0) 100%)!important;
+  filter:blur(1px)!important;
+  transition:opacity .4s ease!important;
+  will-change:transform!important;
+}
+.jw-global-trail.is-live{opacity:1!important}
+@media screen and (max-width:767px){
+  .jw-global-trail{display:none!important}
+}

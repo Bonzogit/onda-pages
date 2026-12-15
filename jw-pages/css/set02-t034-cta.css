@@ -1,0 +1,117 @@
+/* T834-P01-B15 — 联系我们 CTA 区块
+   来源：T034 Alture / P01 / B15 "Start your project with Alture®"
+   源码依据：.cta_component { background-image: Pixel 1_white.svg; min-height:90vh }
+             .interaction_visual_wrap 鼠标跟随 + GSAP; "Move your mouse" 跑马灯
+   改造：横向铺满全屏、高度压小（约 55vh）、点阵背景跟鼠标亮起（用户要求）、
+         纯白/深黑配色（用户不要银色）、只放联系页。 */
+.jw-t034-scope{position:relative;width:100%!important;padding:0 clamp(8px,1vw,16px)!important;background:#0A0A0D!important}
+
+.jw-t034-panel{
+  position:relative!important;overflow:hidden!important;
+  width:100%!important;min-height:clamp(360px,56vh,560px)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #1C1C22!important;border-radius:clamp(16px,1.8vw,26px)!important;
+  background-color:#08080B!important;
+  /* 源站点阵：整张铺满、中心亮边缘淡；叠一层深色压低存在感，由交互层主导 */
+  background-image:linear-gradient(rgba(8,8,11,.72),rgba(8,8,11,.72)),url("../_cdn/jiwai-dot-grid.svg")!important;
+  background-position:50% 50%!important;background-repeat:no-repeat!important;
+  background-size:cover!important;
+}
+
+/* corexa T173 源码（正确的一组）：
+   .center-light._2 + Ellipse.png  → 上方蓝色光晕：z-index:2 / blur(100px) / width:1119px / bottom:0
+   .hero-light + Light.png         → 青蓝细弧线：z-index:3 / object-fit:cover / object-position:50% 100% / bottom:0
+   之前误用 .process-light 的 Gradient Background #5 + Element（整片蓝填充），已替换。 */
+.jw-t034-panel::before{
+  content:"";position:absolute;z-index:0;pointer-events:none!important;
+  bottom:0;left:0;right:0;margin-left:auto;margin-right:auto;
+  width:1119px;max-width:100%;height:600px;
+  background:url("../_cdn/jiwai-t034-corexa-center-light.png") no-repeat center bottom/contain!important;
+  filter:blur(100px)!important;opacity:.66!important;
+}
+.jw-t034-panel::after{
+  content:"";position:absolute;z-index:0;pointer-events:none!important;
+  left:0;right:0;bottom:0;height:100%;
+  background:url("../_cdn/jiwai-t034-corexa-hero-light.png") no-repeat center bottom!important;
+  background-size:100% auto!important;opacity:.95!important;
+}
+
+/* 交互点阵层：均匀圆点，鼠标附近 radial mask 点亮 */
+.jw-t034-dots{position:absolute;inset:0!important;z-index:1!important;pointer-events:none!important;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.2px)!important;
+  background-size:18px 18px!important;
+  -webkit-mask-image:radial-gradient(circle 260px at var(--tmx,50%) var(--tmy,50%),#000 0%,rgba(0,0,0,.55) 42%,transparent 72%)!important;
+  mask-image:radial-gradient(circle 260px at var(--tmx,50%) var(--tmy,50%),#000 0%,rgba(0,0,0,.55) 42%,transparent 72%)!important;
+  opacity:.85!important;transition:opacity .4s ease!important;
+}
+
+/* 鼠标冷光晕：克制，跟随鼠标 */
+.jw-t034-glow{position:absolute;left:var(--tmx,50%);top:var(--tmy,50%);z-index:1!important;
+  width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none!important;
+  background:radial-gradient(circle,rgba(255,255,255,.055) 0%,rgba(255,255,255,.015) 40%,transparent 68%)!important;
+  opacity:0;transition:opacity .5s ease}
+.jw-t034-panel.is-pointing .jw-t034-glow{opacity:1}
+
+.jw-t034-content{position:relative;z-index:3!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;text-align:center!important;padding:36px 24px!important;max-width:900px!important}
+
+/* source a-66/a-67/a-68/a-69: opacity 0->1, y .5rem->0, .5/.8s, 0/.1/.2/.3s steps */
+.jw-t034-kicker{color:#8A8A93!important;font-size:12px!important;font-weight:500!important;
+  letter-spacing:.28em!important;text-transform:uppercase!important;margin-bottom:22px!important;
+  opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .8s cubic-bezier(.33,1,.68,1)}
+.jw-t034-scope.is-in .jw-t034-kicker{opacity:1;transform:none}
+.jw-t034-title{margin:0 0 16px!important;color:#F7F7F5!important;font-size:clamp(38px,5.4vw,74px)!important;
+  font-weight:650!important;letter-spacing:-.05em!important;line-height:1.08!important;
+  opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.jw-t034-scope.is-in .jw-t034-title{opacity:1;transform:none}
+.jw-t034-desc{margin:0 0 34px!important;max-width:52ch!important;color:#A6A6AE!important;
+  font-size:clamp(15px,1.1vw,18px)!important;line-height:1.7!important;
+  opacity:0;transform:translateY(20px);transition:opacity .9s ease .12s,transform .9s cubic-bezier(.16,1,.3,1) .12s}
+.jw-t034-scope.is-in .jw-t034-desc{opacity:1;transform:none}
+
+/* 胶囊按钮：深蓝底白字，与首屏主按钮同色 */
+.jw-t034-btn{position:relative;z-index:4!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;gap:16px!important;min-height:60px!important;padding:0 30px!important;
+  border-radius:999px!important;background:linear-gradient(135deg,#3B82F6 0%,#2563EB 100%)!important;color:#FFFFFF!important;
+  box-shadow:0 10px 30px rgba(37,99,235,.28)!important;
+  font-size:18px!important;font-weight:650!important;letter-spacing:.01em!important;
+  transform:translate3d(var(--tbtn-x,0px),var(--tbtn-y,0px),0)!important;
+  opacity:0;transition:transform .18s ease,background .3s ease,box-shadow .3s ease,opacity .5s ease .3s!important}
+.jw-t034-scope.is-in .jw-t034-btn{opacity:1}
+.jw-t034-btn > span:not(.jw-t034-btn-arrow){color:#FFFFFF!important}
+.jw-t034-btn:hover{background:linear-gradient(135deg,#60A5FA 0%,#3B82F6 100%)!important;box-shadow:0 14px 40px rgba(37,99,235,.42)!important}
+.jw-t034-btn-arrow{display:inline-grid!important;place-items:center!important;width:28px;height:28px!important;
+  border-radius:50%!important;background:#FFFFFF!important;color:#2563EB!important;font-size:15px!important;
+  transition:transform .3s ease!important}
+.jw-t034-btn:hover .jw-t034-btn-arrow{transform:translateX(4px)!important}
+
+/* 底部 "Move your mouse" 跑马灯：源自 B15 的 .cta_note/.note-marquee */
+.jw-t034-note{position:absolute!important;left:0;right:0;bottom:18px;z-index:3!important;overflow:hidden!important;
+  pointer-events:none!important;opacity:.55!important}
+.jw-t034-note-track{display:flex!important;gap:44px!important;width:max-content!important;
+  animation:jw-t034-marquee 22s linear infinite!important}
+.jw-t034-note-text{color:#6E6E78!important;font-size:11px!important;letter-spacing:.26em!important;
+  text-transform:uppercase!important;white-space:nowrap!important}
+@keyframes jw-t034-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media screen and (max-width:767px){
+  .jw-t034-scope{padding:8px!important}
+  .jw-t034-panel{min-height:clamp(340px,52vh,460px)!important;border-radius:16px!important;
+    background-size:auto 100%!important;background-position:50% 30%!important}
+  .jw-t034-dots{-webkit-mask-image:none!important;mask-image:none!important;opacity:.28!important}
+  .jw-t034-glow{display:none!important}
+  .jw-t034-panel::before{width:700px!important;height:600px!important;opacity:.6!important}
+  .jw-t034-panel::after{bottom:12%!important;background-size:100% auto!important;opacity:.72!important}
+  .jw-t034-content{padding:40px 22px!important}
+  .jw-t034-kicker{margin-bottom:16px!important}
+  .jw-t034-desc{margin-bottom:28px!important}
+  .jw-t034-btn{min-height:56px!important;font-size:17px!important}
+}
+/* bounce entrance — source: Alture ease library outBack G(t)=(t-1)*t*(2.70158*t+1.70158)+1,
+   driven in JS; CSS only disables transitions while the rAF curve owns transform. */
+.jw-t034-kicker.is-bouncing,.jw-t034-title.is-bouncing,.jw-t034-desc.is-bouncing{transition:none!important;will-change:opacity,transform}
+
+@media (prefers-reduced-motion:reduce){
+  .jw-t034-kicker,.jw-t034-title,.jw-t034-desc,.jw-t034-btn{opacity:1!important;transform:none!important;transition:none!important}
+  .jw-t034-note-track{animation:none!important}
+}

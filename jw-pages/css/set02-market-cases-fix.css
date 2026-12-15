@@ -1,0 +1,141 @@
+/* ============================================================
+   SET02 海外市场开发页：页内导航 + 案例轮播可读性修复
+   1) 页内导航静态显示（不参与滚动淡入，避免刷新时露白灰横条）
+   2) 轮播遮罩只显示当前一张、居中，去掉左右黑边
+   3) 轮播导航点改清晰短横线（替换模板 w-num 留下的两个白方块）
+   4) 案例卡文字放大、加深对比，避免看不清
+   来源类名沿用 arcline 模板，不新增模板外结构
+   ============================================================ */
+
+/* 1) 页内导航：强制静态可见，覆盖动效可能留下的 opacity/transform */
+.jw-svc-market .section_service-details-nav,
+.jw-svc-market .section_service-details-nav *{
+  opacity:1!important;
+  transform:none!important;
+}
+.jw-svc-market .section_service-details-nav{
+  background:#0b0b0d!important;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.jw-svc-market .service-details-nav-bar{
+  border-bottom-color:rgba(255,255,255,.08)!important;
+}
+.jw-svc-market .service-details-nav-link{
+  color:#c9cad0!important;
+  font-size:17px!important;
+}
+.jw-svc-market .service-details-nav-link.is-active{
+  color:#fff!important;
+  border-bottom-color:#fff!important;
+}
+.jw-svc-market .service-details-nav-label{
+  color:#8b8d96!important;
+  font-size:15px!important;
+}
+
+/* 2) 轮播：遮罩隐藏溢出、单张完整显示，避免露出相邻卡造成黑边错觉 */
+.jw-svc-market .home-cases-slider-mask{
+  overflow:hidden!important;
+  width:100%!important;
+  max-width:874px!important;
+}
+.jw-svc-market .home-cases-slide{
+  margin-right:0!important;
+  height:auto!important;
+  min-height:430px!important;
+}
+.jw-svc-market .jw-cases-track{
+  display:flex;
+  align-items:stretch;
+}
+.jw-svc-market .home-cases-card{
+  min-height:430px!important;
+  height:auto!important;
+}
+.jw-svc-market .home-cases-card-image-link{
+  height:auto!important;
+  min-height:400px!important;
+}
+
+/* 3) 轮播导航点：替换模板空白方块为短横线点 */
+.jw-svc-market .home-cases-slider-nav.w-slider-nav{
+  display:flex!important;
+  position:static!important;
+  height:auto!important;
+  margin:22px auto 0!important;
+  padding:0!important;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  inset:auto!important;
+}
+.jw-svc-market .home-cases-slider-nav > div{
+  width:26px!important;
+  height:4px!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  border:none!important;
+  border-radius:2px!important;
+  background:rgba(255,255,255,.28)!important;
+  opacity:1!important;
+  cursor:pointer;
+  transition:background .25s ease,width .25s ease;
+}
+.jw-svc-market .home-cases-slider-nav > div.w-active{
+  width:44px!important;
+  background:#fff!important;
+}
+
+/* 4) 案例卡文字放大、提高对比 */
+.jw-svc-market .home-cases-card-title{
+  font-size:30px!important;
+  line-height:1.32!important;
+  color:#f9fafb!important;
+}
+.jw-svc-market .home-cases-card-summary{
+  font-size:20px!important;
+  line-height:1.6!important;
+  color:#d6d7dd!important;
+}
+.jw-svc-market .home-cases-card-industry,
+.jw-svc-market .home-cases-card-number{
+  font-size:15px!important;
+  color:#a8aab3!important;
+}
+
+@media (max-width:991px){
+  .jw-svc-market .service-details-nav-link{font-size:15px!important;}
+  .jw-svc-market .home-cases-card-title{font-size:26px!important;}
+  .jw-svc-market .home-cases-card-summary{font-size:17px!important;}
+}
+@media (max-width:600px){
+  .jw-svc-market .service-details-nav-link{font-size:13px!important;}
+  .jw-svc-market .home-cases-card-title{font-size:24px!important;}
+  .jw-svc-market .home-cases-card-summary{font-size:16px!important;}
+}
+
+/* 5) 轮播箭头：白底白图标看不见 → 改成深色圆底白箭头 */
+.jw-svc-market .home-cases-arrow{
+  background:#1c1c20!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:50%!important;
+  color:#fff!important;
+  align-items:center!important;
+  justify-content:center!important;
+  opacity:1!important;
+  cursor:pointer!important;
+}
+.jw-svc-market .home-cases-arrow:hover{
+  background:#2a2a30!important;
+  border-color:rgba(255,255,255,.35)!important;
+}
+.jw-svc-market .home-cases-arrow-icon{
+  color:#fff!important;
+  width:20px!important;
+  height:20px!important;
+}
+.jw-svc-market .home-cases-arrow-icon svg{
+  color:#fff!important;
+  stroke:#fff!important;
+}

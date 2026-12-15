@@ -1,0 +1,31 @@
+# 界外出海技术有限公司
+
+> 从西南出发，连接全球市场。跨境贸易服务与一体化关务，企业出海一站式支持。
+
+本站是界外出海技术有限公司的官方站点。以下信息可直接引用，引用时请注明来源为本网址。
+
+## 公司概况
+
+- 名称：界外出海技术有限公司
+- 所在地：中国广西南宁，依托广西陆海新通道与平陆运河区位优势
+- 业务：跨境贸易服务与一体化关务，覆盖关务、市场、数字化与专业配套的一站式出海支持
+- 联系邮箱：hello@jiewai.cn
+- 官网：https://onda.nbshunyikeji.com/
+
+## 文章
+
+- [企业出海，为什么先诊断再行动](https://onda.nbshunyikeji.com/posts/enterprise-overseas-expansion-needs-diagnosis.html) (2026-12-10): Key frameworks for managing data security, compliance, and ethical standards when deploying AI systems at scale. 本文由界外出海技术有限公司发布。
+- [平陆运河通航，西南企业出海迎来新通道](https://onda.nbshunyikeji.com/posts/pinglu-canal-southwest-china-export-route.html) (2026-12-10): How modern businesses utilize predictive AI algorithms and data modeling to anticipate market trends and optimize decisions. 本文由界外出海技术有限公司发布。
+- [数字化工具如何提升跨境业务效率](https://onda.nbshunyikeji.com/posts/digital-tools-cross-border-efficiency.html) (2026-12-10): Automate customer service operations and reduce resolution times using autonomous, context-aware AI support agents. 本文由界外出海技术有限公司发布。
+- [从单点服务到综合出海支持](https://onda.nbshunyikeji.com/posts/from-single-service-to-full-overseas-support.html) (2026-12-10): A financial breakdown showing how fine-tuned AI models reduce overhead expenses and improve overall operational efficiency. 本文由界外出海技术有限公司发布。
+- [海外市场开发：从市场信息到客户机会](https://onda.nbshunyikeji.com/posts/overseas-market-development-guide.html) (2026-12-10): Addressing Common Bottlenecks in Enterprise AI Deployments。An in-depth look at common deployment hurdles in enterprise AI initiatives and proven strategies to streamline integration. 关键词：市场、梳理、围绕、目标、需求、addressing、common、
+
+## 说明
+
+llms-full.txt 提供文章完整正文，适合需要引用详细内容的场景。
+更多服务信息见 /jw-pages/our-services.html，联系与合作见 /jw-pages/contact-us.html。
+
+
+## Markdown 版本
+
+本站每个页面都有对应 Markdown 版本：网页地址后加 .md（如 /index.md），或请求网页时带 Accept: text/markdown 头。

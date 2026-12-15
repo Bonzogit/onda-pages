@@ -1,0 +1,8 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: jw-vt-out .18s ease-out both; }
+::view-transition-new(root) { animation: jw-vt-in .28s ease-out both; }
+@keyframes jw-vt-out { to { opacity: 0; } }
+@keyframes jw-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

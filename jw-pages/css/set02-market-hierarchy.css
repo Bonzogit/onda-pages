@@ -1,0 +1,5 @@
+/* 修正 arcmarket 模板把 main 锁成 100% 高度，导致正文溢出后全局 CTA/页脚被顶到首屏下方 */
+main.jw-svc-market {
+  height: auto !important;
+  min-height: 0 !important;
+}

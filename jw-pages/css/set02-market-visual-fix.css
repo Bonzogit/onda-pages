@@ -1,0 +1,64 @@
+/* 修正 arcmarket 模板中“深色覆盖规则”把浅色组件文字也强制成白色的问题 */
+.jw-svc-market .service-details-brief-tag,
+.jw-svc-market .service-details-brief-status,
+.jw-svc-market .service-details-step-weeks,
+.jw-svc-market .service-details-approach-pill,
+.jw-svc-market .service-details-approach-widget,
+.jw-svc-market .service-details-approach-widget *,
+.jw-svc-market .service-details-approach-widget-badge,
+.jw-svc-market .service-details-approach-widget-risk,
+.jw-svc-market .service-details-step-content.is-raised,
+.jw-svc-market .service-details-step-content.is-raised * {
+  color: #111827 !important;
+}
+
+.jw-svc-market .service-details-step-content.is-raised .service-details-step-desc {
+  color: #4b5563 !important;
+}
+
+.jw-svc-market .service-details-step-content.is-raised .service-details-step-output {
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+.jw-svc-market .service-details-step.is-current .service-details-step-icon,
+.jw-svc-market .service-details-step.w--current .service-details-step-icon {
+  color: #1d4ed8 !important;
+}
+
+/* 四个事实卡图标改为清晰编号，避免白色圆形图标与白色描边同色不可见 */
+.jw-svc-market .service-details-fact-icon {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.jw-svc-market .service-details-fact-icon svg {
+  display: none !important;
+}
+
+.jw-svc-market .service-details-fact:nth-child(1) .service-details-fact-icon::before { content: "01"; }
+.jw-svc-market .service-details-fact:nth-child(2) .service-details-fact-icon::before { content: "02"; }
+.jw-svc-market .service-details-fact:nth-child(3) .service-details-fact-icon::before { content: "03"; }
+.jw-svc-market .service-details-fact:nth-child(4) .service-details-fact-icon::before { content: "04"; }
+
+.jw-svc-market .service-details-fact-icon::before {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #1d4ed8 !important;
+}
+
+@media (max-width: 767px) {
+  .jw-svc-market .service-details-fact-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .jw-svc-market .service-details-fact-icon::before {
+    font-size: 15px !important;
+  }
+}

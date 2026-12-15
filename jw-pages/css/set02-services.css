@@ -1,0 +1,131 @@
+/* SET02 首页服务区块修正
+   1) 卡片等高：Webflow Slider 的 .w-slide 不做 stretch，卡片按文案高度撑开，
+      中文行数不同导致 394/453/425/425px 参差 —— 统一高度 + 链接贴底。
+   2) 容器加宽 + 中等宽度减少每屏卡片数：避免窄屏下卡片被挤、图标/标题被裁。
+   3) 下排大卡图片铺满：原 width:auto 导致右侧留白。
+   不改文案、动效标记、图片本身。 */
+
+/* ---------- 容器加宽 + 居中（仅本区块） ---------- */
+/* 注意：section 外层还有一层 1290px 的居中容器，只改内层会导致右侧溢出不居中。
+   因此同时加宽外层容器，并让内层 100% 跟随，整体在视口居中。 */
+@media screen and (min-width: 992px) {
+  body:has(section.section-services-list) .main-content > .container:has(> section.section-services-list) {
+    width: min(1600px, calc(100vw - 64px)) !important;
+    max-width: min(1600px, calc(100vw - 64px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  section.section-services-list > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* ---------- 上排卡片等高 ---------- */
+@media screen and (min-width: 992px) {
+  section.section-services-list .services-slider:not(.mt-35) .service-item-card {
+    height: 456px;
+    display: flex;
+    flex-direction: column;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-icon-wrap {
+    flex: 0 0 auto;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .h6.service-title {
+    min-height: 3rem;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-grid-desc {
+    flex: 1 1 auto;
+    margin-bottom: 1.25rem;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-readmore {
+    margin-top: auto;
+  }
+}
+
+/* ---------- 每屏卡片数分档：卡片不被挤、内容不被裁 ---------- */
+/* 超大屏：四张，容器已加宽，卡片足够宽 */
+@media screen and (min-width: 1501px) {
+  section.section-services-list .services-slider:not(.mt-35) .services-slider-item._w-25 {
+    width: 25% !important;
+  }
+}
+/* 中大屏：三张 */
+@media screen and (min-width: 1201px) and (max-width: 1500px) {
+  section.section-services-list .services-slider:not(.mt-35) .services-slider-item._w-25 {
+    width: 33.3333% !important;
+  }
+}
+/* 中等屏（含用户截图宽度）：两张，卡片最宽松 */
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+  section.section-services-list .services-slider:not(.mt-35) .services-slider-item._w-25 {
+    width: 50% !important;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-item-card {
+    height: 400px;
+  }
+}
+
+/* ---------- 平板 ---------- */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  section.section-services-list .services-slider:not(.mt-35) .service-item-card {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-icon-wrap {
+    flex: 0 0 auto;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .h6.service-title {
+    min-height: 2.6rem;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-grid-desc {
+    flex: 1 1 auto;
+    margin-bottom: 1rem;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .service-readmore {
+    margin-top: auto;
+  }
+}
+
+/* ---------- 手机：内容自适应 ---------- */
+@media screen and (max-width: 767px) {
+  section.section-services-list .services-slider:not(.mt-35) .service-item-card {
+    height: auto;
+    min-height: 0;
+  }
+  section.section-services-list .services-slider:not(.mt-35) .h6.service-title {
+    min-height: 0;
+  }
+}
+
+/* ---------- 下排大卡图片铺满容器（消除右侧留白） ---------- */
+@media screen and (min-width: 768px) {
+  section.section-services-list .services-slider.mt-35 .service-item-image-wrap,
+  section.section-services-list .services-slider.mt-35 .service-item-image {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  section.section-services-list .services-slider.mt-35 .service-item-image {
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* ---------- 修正第一张卡图标/标题开头被遮挡 ---------- */
+/* 真因：Webflow 轮播箭头 .cursor-icon-box.prev/next 是 80×456px 的绝对定位层，
+   z-index 3/4、背景 rgb(20,20,22) 与卡片同色，左箭头正好压在第一张卡左侧 80px，
+   遮住图标左半和标题开头。静态展示无需点击箭头切换，隐藏即可，不影响卡片内容/动效。 */
+section.section-services-list .services-slider .cursor-icon-box {
+  display: none !important;
+}
+
+/* 保险：首卡 wrapper 若残留 xPercent 位移，强制归零（不影响后续滚动动效） */
+@media screen and (min-width: 768px) {
+  section.section-services-list .services-slider:not(.mt-35) .w-slide:first-child .services-list-wrapper[data-anim="horizontal-item"] {
+    transform: none !important;
+    translate: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+/* 案例页：隐藏模板滑块箭头拉伸成的两条深色竖条（用户指出每个案例底部都有） */
+.main-content .cursor-icon-box,
+.cursor-icon-box.prev,
+.cursor-icon-box.next { display: none !important; }
+
+/* 案例页全局 CTA 与页脚衔接：CTA 在上、页脚在下，中间无空隙 */
+.jw-t034-scope { margin-bottom: 0 !important; }
+.jw-cl-scope { margin-top: 0 !important; }

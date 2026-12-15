@@ -1,0 +1,37 @@
+/* T295-P01-B03 首屏视觉：真实商务会议横幅，替换原“手+发光球”AI 意象 */
+.section-hero-visual[data-jw-block="T295-P01-B03"] .container-l{
+  display:block;
+}
+.jw-hero-banner{
+  width:100%;
+  overflow:hidden;
+  border-radius:14px;
+  position:relative;
+  background:#0d0f14;
+}
+.jw-hero-banner-img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  border-radius:14px;
+}
+/* 入场动效：轻微上移淡入，尊重减少动态偏好 */
+@media all{
+  .section-hero-visual[data-jw-block="T295-P01-B03"] .jw-hero-banner{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .8s ease, transform .8s ease;
+    will-change:opacity, transform;
+  }
+  .section-hero-visual[data-jw-block="T295-P01-B03"] .jw-hero-banner.jw-in{
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* 手机端：横幅比例过扁，改为固定高度并裁切，突出主体 */
+@media (max-width: 479px){
+  .jw-hero-banner{ height:200px; }
+  .jw-hero-banner-img{ height:100%; object-fit:cover; object-position:58% 50%; }
+}

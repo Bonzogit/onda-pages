@@ -1,0 +1,167 @@
+/* 导航下拉：深蓝黑玻璃卡片，与首屏深蓝光/黑灰品牌一致 */
+/* 作用域限定在主导航，避免影响其它 mega-menu 用法 */
+.main-header .primary-menu-item { position: static; }
+.main-header .jw-mega {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scaleY(.96);
+  width: min(1120px, calc(100vw - 48px));
+  min-width: 0;
+  padding: 28px 32px 30px;
+  border-radius: 14px;
+  background: rgba(13, 19, 34, .97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, .16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .48);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr .95fr;
+  grid-column-gap: 36px;
+  grid-row-gap: 0;
+  color: #e8edf5;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 0;
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  z-index: 120;
+  pointer-events: none;
+}
+.main-header .primary-menu-item:hover > .jw-mega,
+.main-header .primary-menu-item:focus-within > .jw-mega,
+.main-header .primary-menu-item.jw-open > .jw-mega {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scaleY(1);
+  pointer-events: auto;
+}
+/* 覆盖主题继承色（主题把导航链接设成白色） */
+.main-header .jw-mega,
+.main-header .jw-mega * { color: #e8edf5 !important; }
+.main-header .jw-mega .jw-mega-desc { color: #93a2b8 !important; }
+.main-header .jw-mega .jw-mega-foot { color: #71819a !important; }
+.main-header .jw-mega .jw-mega-foot a { color: #5b95f7 !important; }
+.main-header .jw-mega .jw-mega-tag { color: #5b95f7 !important; }
+.main-header .jw-mega .jw-mega-feature-desc { color: #93a2b8 !important; }
+.main-header .jw-mega .sub-menu-heading {
+  color: #7c8ba5 !important;
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  margin: 0 0 18px;
+  font-weight: 600;
+}
+.main-header .jw-mega .jw-mega-item { margin-bottom: 15px; }
+.main-header .jw-mega .jw-mega-link { display: block; text-decoration: none; }
+.main-header .jw-mega .jw-mega-title {
+  color: #eef3fa;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color .18s ease;
+}
+.main-header .jw-mega .jw-mega-desc {
+  color: #93a2b8;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.main-header .jw-mega .jw-mega-link:hover .jw-mega-title { color: #6ea8ff !important; }
+.main-header .jw-mega .jw-mega-foot {
+  border-top: 1px solid rgba(148, 163, 184, .14);
+  margin-top: 20px;
+  padding-top: 15px;
+  color: #71819a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.main-header .jw-mega .jw-mega-foot a {
+  color: #5b95f7;
+  font-weight: 600;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.main-header .jw-mega .jw-mega-feature-card {
+  background: #182135;
+  border: 1px solid rgba(148, 163, 184, .12);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.main-header .jw-mega .jw-mega-feature-card img {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+  object-position: 50% 45%;
+  display: block;
+  filter: saturate(.82);
+}
+.main-header .jw-mega .jw-mega-feature-body {
+  flex: 1;
+  padding: 15px 17px 18px;
+  background: #182135 !important;
+  color: #eef3fa !important;
+}
+.main-header .jw-mega .jw-mega-tag {
+  color: #5b95f7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  margin-bottom: 7px;
+}
+.main-header .jw-mega .jw-mega-feature-title {
+  color: #eef3fa;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.main-header .jw-mega .jw-mega-feature-desc {
+  color: #93a2b8;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin-top: 7px;
+}
+
+/* 平板：收窄为两列，隐藏图卡 */
+@media (max-width: 1024px) {
+  .main-header .jw-mega {
+    width: min(760px, calc(100vw - 32px));
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 26px;
+  }
+  .main-header .jw-mega .jw-mega-feature { display: none; }
+}
+
+/* 手机：下拉改为文档流内的折叠区块，由 JS 切换 jw-open */
+@media (max-width: 767px) {
+  .main-header .jw-mega {
+    display: grid !important;
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    padding: 8px 0 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity .2s ease, max-height .28s ease, visibility .2s;
+    pointer-events: none;
+  }
+  .main-header .primary-menu-item.jw-open > .jw-mega {
+    opacity: 1;
+    visibility: visible;
+    max-height: 720px;
+    pointer-events: auto;
+  }
+  .main-header .jw-mega .jw-mega-foot { margin-top: 12px; }
+  .main-header .jw-mega .jw-mega-feature { display: none; }
+}
+.main-header .primary-menu-item > a[data-jw-menu-trigger] { cursor: pointer; text-decoration: none; }

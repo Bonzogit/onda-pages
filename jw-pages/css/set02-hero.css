@@ -1,0 +1,179 @@
+/* ============================================================
+   SET02 首页首屏专属优化（仅 index.html 引用）
+   目标：首屏铺满视口、字体放大、logo 放大、部分按钮蓝色、三端适配
+   不改动动效标记 / 区块结构 / 图片 / 文案
+   ============================================================ */
+
+/* --- 1. 首屏铺满视口并垂直居中 --- */
+body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section > .space-220{
+  padding-top:clamp(96px,10vh,140px) !important;
+  flex:0 0 auto;
+}
+body:has(section.hero-section[data-jw-block="T295-P01-B02"]) .hero-section-content{
+  flex:1 1 auto;
+  justify-content:center !important;
+  padding-top:0 !important;
+  padding-bottom:clamp(28px,4vh,56px) !important;
+}
+
+/* --- 2. 首屏文字放大 --- */
+.hero-section .hero-title{
+  font-size:clamp(56px,6.2vw,92px) !important;
+  line-height:1.06 !important;
+  letter-spacing:-2px !important;
+  max-width:1100px !important;
+  margin-bottom:1.1rem !important;
+}
+.hero-section .hero-desc{
+  font-size:clamp(21px,1.6vw,26px) !important;
+  line-height:1.5 !important;
+  max-width:62ch !important;
+  margin-bottom:clamp(26px,3.2vh,44px) !important;
+}
+.hero-section .hero-subtitle{
+  font-size:clamp(17px,1.25vw,21px) !important;
+  margin-bottom:clamp(18px,2.4vh,30px) !important;
+}
+.hero-section .hero-avatar-title{font-size:clamp(18px,1.2vw,22px) !important}
+.hero-section .hero-avatar-desc{font-size:clamp(15px,1vw,18px) !important}
+.hero-section .tag-text{font-size:clamp(14px,1vw,17px) !important}
+
+/* --- 3. Logo 放大（仅导航，不改图片本身） --- */
+.header-logo .logo-icon-2{
+  max-height:clamp(60px,4.6vw,80px) !important;
+  width:auto !important;
+}
+.header-logo a.site-logo{padding:0 !important}
+
+/* --- 4. 部分主按钮用蓝色（克制点缀） --- */
+.hero-section .hero-button-wrap .button-wrap[data-wf--button-primary--variant="base"],
+.navbar .button-wrap{
+  background:linear-gradient(135deg,#3B82F6 0%,#2563EB 100%) !important;
+  box-shadow:0 8px 28px rgba(37,99,235,.32) !important;
+}
+.hero-section .hero-button-wrap .button-wrap[data-wf--button-primary--variant="base"] .button-background-gradient,
+.navbar .button-wrap .button-background-gradient{
+  background-image:linear-gradient(135deg,#3B82F6 0%,#2563EB 100%) !important;
+  background-color:transparent !important;
+  inset:0 !important;
+}
+.hero-section .hero-button-wrap .button-wrap[data-wf--button-primary--variant="base"] *,
+.navbar .button-wrap *{
+  color:#fff !important;
+}
+.hero-section .hero-button-wrap .button-wrap[data-wf--button-primary--variant="base"]:hover,
+.navbar .button-wrap:hover{
+  background:linear-gradient(135deg,#60A5FA 0%,#3B82F6 100%) !important;
+  box-shadow:0 10px 32px rgba(37,99,235,.46) !important;
+}
+/* 关务贸易保持浅色主按钮 */
+.hero-section .hero-button-wrap .button-wrap.w-variant-048dcb61-9b16-7e2c-0c2e-43e0e4aa4b24{
+  background:#F4F4F5 !important;
+  color:#0A0A0B !important;
+}
+
+/* --- 5. 三端适配 --- */
+/* 平板 */
+@media screen and (max-width:991px){
+  .hero-section .hero-title{font-size:clamp(44px,6.4vw,64px) !important;letter-spacing:-1.4px !important;max-width:100% !important}
+  .hero-section .hero-desc{font-size:clamp(19px,2.2vw,23px) !important}
+  .header-logo .logo-icon-2{max-height:clamp(52px,7vw,66px) !important}
+  body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section > .space-220{padding-top:clamp(88px,11vh,120px) !important}
+}
+/* 手机 */
+@media screen and (max-width:767px){
+  body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section{
+    min-height:100svh;
+    min-height:100dvh;
+  }
+  body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section > .space-220{padding-top:clamp(72px,12vh,100px) !important}
+  .hero-section .hero-title{font-size:clamp(36px,9vw,52px) !important;line-height:1.1 !important;letter-spacing:-1px !important}
+  .hero-section .hero-desc{font-size:clamp(17px,4vw,20px) !important;margin-bottom:24px !important}
+  .hero-section .hero-subtitle{font-size:15px !important;margin-bottom:18px !important}
+  .header-logo .logo-icon-2{max-height:clamp(44px,10vw,58px) !important}
+  .hero-section .hero-button-wrap{gap:12px !important}
+  .hero-section .hero-button-wrap .button-wrap{padding:.6rem 1.5em !important}
+  .hero-section .hero-avatar-wrap{flex-direction:column;align-items:flex-start;gap:12px !important}
+}
+@media screen and (max-width:479px){
+  .hero-section .hero-title{font-size:clamp(33px,10vw,44px) !important}
+  .hero-section .hero-desc{font-size:16px !important}
+  .header-logo .logo-icon-2{max-height:46px !important}
+  body:has(section.hero-section[data-jw-block="T295-P01-B02"]) section.hero-section > .space-220{padding-top:clamp(66px,11vh,88px) !important}
+}
+
+/* ============================================================
+   SET02 首页：logo 墙 → 圆形 logo 分隔 → About 过渡区优化
+   目标：分隔块放大、层次增强、与上下区块更连贯；保留源码动效
+   ============================================================ */
+
+/* --- 1. logo 墙：标题与 logo 略放大，压缩下间距 --- */
+[data-jw-block="T295-P01-B04"] .about-client-wrap{padding-top:clamp(22px,2.2vw,34px)!important;padding-bottom:clamp(12px,1.2vw,20px)!important}
+[data-jw-block="T295-P01-B04"] .title-client{
+  font-size:clamp(19px,1.5vw,23px)!important;font-weight:600!important;
+  letter-spacing:.6px!important;margin-bottom:clamp(14px,1.4vw,22px)!important;
+  color:#D4D4D8!important;
+}
+[data-jw-block="T295-P01-B04"] .logo-client{max-height:clamp(40px,3.2vw,52px)!important;height:auto!important;width:auto!important}
+[data-jw-block="T295-P01-B04"] .marquee-track-2{gap:clamp(40px,4vw,72px)!important}
+[data-jw-block="T295-P01-B04"] .marquee-list{gap:clamp(40px,4vw,72px)!important}
+[data-jw-block="T295-P01-B04"] + .space-135{padding-top:clamp(64px,6vw,92px)!important}
+
+/* --- 2. 圆形 logo 分隔块：放大 + 层次 + 光晕 --- */
+.section-divider-wrapper{max-width:min(1180px,92vw)!important;gap:clamp(30px,3.4vw,52px)!important;position:relative}
+.section-divider-wrapper::before{
+  content:"";position:absolute;inset:-24px -40px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(120,150,210,.10) 0%,rgba(120,150,210,.035) 34%,rgba(0,0,0,0) 70%);
+}
+.section-divider-wrapper .center-logo-block{
+  width:clamp(132px,11.5vw,176px)!important;height:clamp(132px,11.5vw,176px)!important;
+  background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.16),rgba(255,255,255,.045) 56%,rgba(255,255,255,.015) 100%)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 0 0 10px rgba(255,255,255,.025),0 18px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.section-divider-wrapper .center-logo-icon{
+  max-height:clamp(72px,6.2vw,96px)!important;width:auto!important;height:auto!important;
+  filter:none!important;
+}
+.section-divider-wrapper .line-wrapper{height:2px!important;background-image:linear-gradient(90deg,rgba(153,153,153,0) 12%,rgba(255,255,255,.30) 100%)!important}
+.section-divider-wrapper .line-wrapper.is-right{background-image:linear-gradient(275deg,rgba(153,153,153,0) 12%,rgba(255,255,255,.30) 100%)!important}
+.section-divider-wrapper .glow-light,
+.section-divider-wrapper .glow-light.is-left,
+.section-divider-wrapper .glow-light.is-right{
+  height:3px!important;max-width:34%!important;
+  background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.92))!important;
+  box-shadow:0 0 14px rgba(255,255,255,.55)!important;
+}
+.section-divider-wrapper .glow-light.is-left{background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.92))!important}
+.section-divider-wrapper .glow-light.is-right{background-image:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,255,255,.92))!important}
+.section-divider-wrapper + .space-80{padding-top:clamp(40px,3.6vw,56px)!important}
+
+/* --- 3. 三端适配 --- */
+@media screen and (max-width:991px){
+  .section-divider-wrapper{max-width:86vw!important;gap:clamp(24px,3.2vw,36px)!important}
+  .section-divider-wrapper .center-logo-block{width:clamp(116px,15vw,140px)!important;height:clamp(116px,15vw,140px)!important}
+  .section-divider-wrapper .center-logo-icon{max-height:clamp(62px,8vw,78px)!important}
+  [data-jw-block="T295-P01-B04"] + .space-135{padding-top:clamp(52px,7vw,72px)!important}
+}
+@media screen and (max-width:767px){
+  .section-divider-wrapper{max-width:92vw!important;gap:20px!important}
+  .section-divider-wrapper .center-logo-block{width:104px!important;height:104px!important}
+  .section-divider-wrapper .center-logo-icon{max-height:58px!important}
+  .section-divider-wrapper .line-wrapper{height:1px!important}
+  [data-jw-block="T295-P01-B04"] + .space-135{padding-top:44px!important}
+  .section-divider-wrapper + .space-80{padding-top:32px!important}
+  .home-v1-about-story{text-wrap:balance!important}
+}
+@media screen and (max-width:479px){
+  .section-divider-wrapper .center-logo-block{width:92px!important;height:92px!important}
+  .section-divider-wrapper .center-logo-icon{max-height:50px!important}
+}

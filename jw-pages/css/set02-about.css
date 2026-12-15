@@ -1,0 +1,75 @@
+/* SET02 About 区块 T087 悬停反馈（仅首页该区块） */
+/* 配合 js/set02-about-anim.js v2：入场动效 + 悬停互动，不动文案/图片/结构 */
+
+#jw-donor-T087-8999 .about-image-wrap {
+  cursor: default;
+}
+#jw-donor-T087-8999 .about-image {
+  transition: transform .7s cubic-bezier(.22,.61,.36,1), filter .7s ease;
+  will-change: transform;
+}
+#jw-donor-T087-8999 .about-image-wrap:hover .about-image {
+  transform: scale(1.06) !important;
+  filter: saturate(1.08);
+}
+
+#jw-donor-T087-8999 .about-list-item {
+  position: relative;
+  display: inline-block;
+  padding-left: 0;
+  transition: transform .35s cubic-bezier(.22,.61,.36,1), color .35s ease;
+  cursor: default;
+}
+#jw-donor-T087-8999 .about-list-item::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--jw-accent, #4f8cff);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.22,.61,.36,1);
+}
+#jw-donor-T087-8999 .about-list:hover .about-list-item {
+  transform: translateX(10px);
+}
+#jw-donor-T087-8999 .about-list:hover .about-list-item::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#jw-donor-T087-8999 .divider {
+  transition: background .4s ease, transform .4s ease;
+  transform-origin: left center;
+}
+#jw-donor-T087-8999 .about-list:hover {
+  /* 与上一行 divider 的联动由 CSS 兄弟选择器完成 */
+}
+#jw-donor-T087-8999 .divider:has(+ .about-list):hover {
+  transform: scaleX(1.02);
+}
+
+#jw-donor-T087-8999 .about-button-wrap .w-button {
+  transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, background .35s ease;
+}
+#jw-donor-T087-8999 .about-button-wrap .w-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(79,140,255,.28);
+}
+
+/* 逐字入场时防止字符溢出容器被裁 */
+#jw-donor-T087-8999 .heading-h3 { overflow: hidden; }
+#jw-donor-T087-8999 .jw-about-char { display: inline-block; will-change: transform, opacity; }
+
+/* 触屏设备关闭悬停位移，避免误触与溢出 */
+@media (hover: none) {
+  #jw-donor-T087-8999 .about-list:hover .about-list-item,
+  #jw-donor-T087-8999 .about-image-wrap:hover .about-image,
+  #jw-donor-T087-8999 .about-button-wrap .w-button:hover {
+    transform: none !important;
+  }
+}

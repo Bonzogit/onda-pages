@@ -1,0 +1,36 @@
+/* T295-P01-B08 客户评价：中心聚焦轮播（单张步进，中间放大，两侧缩小） */
+.section-testimonial-slider .slider-testimonial-wrap{position:relative}
+.section-testimonial-slider .testi-mask{
+  position:relative;overflow:hidden;white-space:normal;height:300px;
+}
+.section-testimonial-slider .testi-slide{
+  position:absolute;left:50%;top:50%;width:420px;padding:0 7.5px;margin:0;
+  display:block;transform-origin:center center;
+  transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .55s ease;
+  will-change:transform,opacity;
+}
+.section-testimonial-slider .testi-slide .testimonial-box-wrap{height:auto}
+/* 自定义圆点导航 */
+.section-testimonial-slider .slide-nav{
+  display:flex;justify-content:center;align-items:center;gap:13.5px;
+  margin-top:24px;height:auto;padding:0;font-size:8px;
+}
+.section-testimonial-slider .jw-dot{
+  width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.26);
+  cursor:pointer;transition:background .3s ease,transform .3s ease;
+}
+.section-testimonial-slider .jw-dot.active{background:var(--jw-primary,#ff5a5f);transform:scale(1.3)}
+/* 箭头热区保持源码透明，避免覆盖卡片 */
+.section-testimonial-slider .cursor-icon-box{
+  background:transparent !important;border-color:transparent !important;z-index:9;
+}
+@media(max-width:991px){
+  .section-testimonial-slider .testi-mask{height:330px}
+  .section-testimonial-slider .testi-slide{width:360px}
+}
+@media(max-width:600px){
+  .section-testimonial-slider .testi-mask{height:400px}
+  .section-testimonial-slider .testi-slide{width:300px}
+  .section-testimonial-slider .slide-nav{gap:10px}
+  .section-testimonial-slider .jw-dot{width:7px;height:7px}
+}
