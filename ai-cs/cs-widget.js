@@ -263,7 +263,8 @@
     bubble.onclick = function () {
       var open = panel.classList.toggle('open');
       if (open) {
-        input.focus();
+        // 20261215: 手机端打开面板不自动focus输入框(避免软键盘遮挡消息)，用户想输入自己点
+        if (matchMedia('(min-width: 701px)').matches) input.focus();
         // 打开面板时：先同步一次历史（若本地无记录），再启动轮询
         if (!lastMsgId && convId) poll();
         if (!pollTimer) pollTimer = setInterval(poll, 2500);
